@@ -44,6 +44,7 @@ function classify(rows, { cutoff, origin, excludeAtAssignment }) {
   if (events.length > 1 && !events.every(e => e.desk)) return 'Conflicting terminal outcomes';
   const event = events.sort((a, b) => a.end - b.end)[0];
   if (event && event.end < start) return 'Decision before origin';
+  if (event && !event.desk && assigned != null && event.end < assigned) return 'Non-desk decision before assignment';
   const observed = event && event.end <= cutoff;
   if (origin === 'assigned' && excludeAtAssignment && observed && event.desk && event.first && event.end === start)
     return 'Desk rejection at assignment';
@@ -54,7 +55,7 @@ function classify(rows, { cutoff, origin, excludeAtAssignment }) {
   return {
     id: first.id, article: first.article || 'Unknown', editor: last.editor || 'Unassigned', changed,
     submitted, assigned, versions: rows.length, start, end, t: end - start, e, desk,
-    status: !e ? 'Censored' : desk ? 'Desk rejected' : e === 1 ? 'Accepted' : 'Rejected after review'
+    status: !e ? 'Censored' : desk ? 'Desk rejected' : e === 1 ? 'Accepted' : 'Other rejection'
   };
 }
 

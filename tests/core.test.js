@@ -116,6 +116,11 @@ test('invalid decisions, missing dates, negative time and inconsistent revisions
   assert.equal(x.excluded.length,6);
   assert.equal(x.excluded[0].reason,'Missing decision date');
 });
+test('a non-desk decision cannot precede its editor assignment', () => {
+  const x = events('A,1,2025-01-01,2025-01-15,,Accepted,2025-01-10,,');
+  assert.equal(x.excluded[0].reason,'Non-desk decision before assignment');
+  assert.equal(x.items.length,0);
+});
 test('known competing risks with tied censoring, pre-event censoring and a later event', () => {
   const steps = aalenJohansen([{t:2,e:1},{t:0,e:0},{t:2,e:0},{t:3,e:1},{t:2,e:2},{t:4,e:0}]);
   assert.deepEqual(steps.map(s => [s.t,s.n,s.d1,s.d2,s.c]),[[0,6,0,0,1],[2,5,1,1,1],[3,2,1,0,0],[4,1,0,0,1]]);

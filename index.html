@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Editorial Pipeline Intelligence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to analysis</a>
+  <header>
+    <div class="frame top">
+      <div class="brand">
+        <svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <rect x="0" y="0" width="38" height="38" rx="10" fill="#08655f"/>
+          <path d="M8 11h22M8 19h16M8 27h10" stroke="#f8fffd" stroke-width="4"/>
+          <circle cx="27.6" cy="27" r="3" fill="#86e3be"/>
+        </svg>
+        <span>Editorial Pipeline Intelligence</span>
+      </div>
+      <div class="actions" id="tools"></div>
+    </div>
+    <nav class="frame" aria-label="Analyses" id="nav"></nav>
+  </header>
+  <main class="frame" id="main" tabindex="-1">
+    <noscript>Enable JavaScript to analyze the synthetic examples locally.</noscript>
+    <p>Loading synthetic examples… If opening a local file, start the static server described in the README.</p>
+  </main>
+  <footer class="frame" id="foot"></footer>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

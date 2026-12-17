@@ -1,0 +1,12 @@
+{
+  "name": "editorial-pipeline-analytics",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "generate": "node scripts/generate.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.cjs"
+  }
+}

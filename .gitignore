@@ -1,0 +1,27 @@
+# Only generated demonstration data and curated captures belong here.
+*.csv
+!data/synthetic/snapshot.csv
+!data/synthetic/history.csv
+*.xls*
+*.tsv
+*.rds
+*.RData
+*.zip
+*.bundle
+*.log
+*.html
+!index.html
+*.png
+!screenshots/overview.png
+!screenshots/decisions.png
+.env*
+private/
+local/
+uploads/
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
